@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- صفحة اتصل بنا: فورم (كل حقل له label) + العنوان والهاتف -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="تواصل مع مجموعة العميد التربوية في كربلاء: نموذج مراسلة والعنوان ورقم الهاتف.">
+  <title>اتصل بنا | مجموعة العميد التربوية - كربلاء</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="images/logo.png" alt="شعار مجموعة العميد التربوية - قسم التربية والتعليم، العتبة العباسية المقدسة">
+    </a>
+    <nav aria-label="القائمة الرئيسية">
+      <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="about.html">من نحن</a></li>
+        <li><a href="contact.html" aria-current="page">اتصل بنا</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>اتصل بنا</h1>
+
+    <div class="contact-layout">
+
+      <section aria-labelledby="form-title">
+        <h2 id="form-title">أرسل رسالة</h2>
+        <!-- novalidate: نوقف تحقق المتصفح الافتراضي ونستعمل تحقق JavaScript الخاص بنا -->
+        <form id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">الاسم</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+            <span class="error" id="name-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">البريد الإلكتروني</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+            <span class="error" id="email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">الموضوع</label>
+            <input type="text" id="subject" name="subject" required>
+            <span class="error" id="subject-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="message">الرسالة</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+            <span class="error" id="message-error"></span>
+          </div>
+
+          <button type="submit" class="btn">إرسال</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </section>
+
+      <section aria-labelledby="info-title">
+        <h2 id="info-title">معلومات التواصل</h2>
+        <address>
+          <p><strong>العنوان:</strong> قسم التربية والتعليم الرئيس، كربلاء المقدسة - منطقة المعملجي</p>
+          <p><strong>الهاتف:</strong> <a href="tel:+9647602403019">07602403019</a></p>
+          <p><strong>البريد الإلكتروني:</strong> <a href="mailto:info@ag.edu.iq">info@ag.edu.iq</a></p>
+        </address>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>مجموعة العميد التربوية - كربلاء المقدسة، العراق</p>
+    <p>العنوان: قسم التربية والتعليم الرئيس، كربلاء المقدسة - منطقة المعملجي</p>
+    <p>الهاتف: 07602403019</p>
+    <p><small>&copy; 2026 - مشروع طلابي لمادة تصميم صفحات الويب، وليس الموقع الرسمي للمجموعة.</small></p>
+  </footer>
+
+  <!-- defer: يحمّل السكربت بعد بناء الصفحة فيجد العناصر جاهزة -->
+  <script src="js/script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+/* ============================================
+   style.css - ملف التنسيق الوحيد لكل الصفحات
+   الطريقة: نبدأ بتصميم الموبايل (360px) ثم نكبّر بـ media queries
+   ============================================ */
+
+/* 1) متغيرات الألوان: نغيّر اللون من مكان واحد */
+:root {
+  --primary: #1b3a5c;   /* كحلي */
+  --primary-dark: #12283f;
+  --accent: #c8a24a;    /* ذهبي (للزينة فقط) */
+  --bg: #f5f7fa;
+  --text: #1f2933;
+  --border: #d9e1ea;
+  --error: #b00020;
+}
+
+/* 2) box model: padding و border يدخلون ضمن العرض المحدد */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* صور مرنة: لا تتجاوز عرض الحاوية أبداً */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--primary);
+}
+
+/* 3) الـ header والقائمة (flexbox) */
+.site-header {
+  background: var(--primary);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;   /* على الموبايل: الشعار فوق والقائمة تحته */
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.brand img {
+  height: 56px;
+  width: auto;
+  background: #fff;     /* الشعار على خلفية فاتحة فنضعه على مربع أبيض داخل الـ header الكحلي */
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.site-header nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.site-header nav a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+}
+
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] {
+  background: #fff;
+  color: var(--primary);
+}
+
+/* 4) المحتوى الرئيسي */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+h1, h2, h3 {
+  color: var(--primary);
+  line-height: 1.4;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 1.35rem;
+  border-right: 5px solid var(--accent);
+  padding-right: 0.6rem;
+}
+
+/* 5) قسم الـ hero */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: #fff;
+  padding: 1.25rem;
+  border-radius: 12px;
+  border-top: 5px solid var(--accent);
+}
+
+.hero img {
+  border-radius: 10px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+}
+
+/* 6) البطاقات (grid) */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;   /* موبايل: عمود واحد */
+  gap: 1rem;
+}
+
+.card {
+  background: #fff;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+/* 7) صفحة من نحن */
+.about-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.about-layout img {
+  border-radius: 10px;
+}
+
+.values-list {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 2rem 1rem 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;   /* يدمج حدود الخلايا */
+  background: #fff;
+}
+
+caption {
+  text-align: right;
+  font-weight: 700;
+  padding-bottom: 0.4rem;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.6rem;
+  text-align: right;
+}
+
+thead th {
+  background: var(--primary);
+  color: #fff;
+}
+
+tbody th {
+  background: #eaf0f6;
+}
+
+/* 8) صفحة اتصل بنا (الفورم) */
+.contact-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #6b7c8d;
+  border-radius: 6px;
+  font: inherit;
+}
+
+input:focus,
+textarea:focus {
+  outline: 3px solid #8fb5e0;
+}
+
+.error {
+  display: block;
+  min-height: 1.3em;
+  color: var(--error);
+  font-size: 0.9rem;
+}
+
+.form-status {
+  margin-top: 1rem;
+  font-weight: 700;
+  color: #1b6b3a;
+}
+
+address {
+  font-style: normal;   /* الوسم address يكون مائلاً افتراضياً */
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+/* 9) الـ footer */
+.site-footer {
+  background: var(--primary);
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+}
+
+.site-footer p {
+  margin: 0.2rem 0;
+}
+
+/* ============================================
+   Media queries: تتفعّل فقط عندما يكبر عرض الشاشة
+   ============================================ */
+
+/* تابلت وما فوق (768px) */
+@media (min-width: 768px) {
+  .site-header {
+    flex-direction: row;               /* الشعار والقائمة بنفس السطر */
+    justify-content: space-between;
+    padding: 0.75rem 2rem;
+  }
+
+  .hero {
+    flex-direction: row;               /* النص بجانب الصورة */
+    align-items: center;
+  }
+
+  .hero > * {
+    flex: 1;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .highlights-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .about-layout {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .about-layout > * {
+    flex: 1;
+  }
+
+  .contact-layout {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .contact-layout > section {
+    flex: 1;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+}
+
+/* شاشة كمبيوتر (1024px) */
+@media (min-width: 1024px) {
+  .stages .cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
